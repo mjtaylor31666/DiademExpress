@@ -1,0 +1,27 @@
+using DiademExpress;
+var checks=0;
+void Check(bool result,string description){if(!result)throw new Exception("Failed: "+description);checks++;}
+Check(TravelRules.IsGatherer(17,100),"Level 100 BTN");
+Check(TravelRules.IsGatherer(16,10),"Level 10 MIN");
+Check(TravelRules.IsGatherer(18,10),"Level 10 FSH");
+Check(!TravelRules.IsGatherer(17,9),"Underlevel BTN");
+Check(!TravelRules.IsGatherer(21,100),"Combat job");
+Check(TravelRules.IsDiadem(901)&&TravelRules.IsDiadem(929)&&TravelRules.IsDiadem(939),"Modern Diadem territory variants");
+Check(!TravelRules.IsDiadem(512)&&!TravelRules.IsDiadem(886),"Reject old version and Firmament");
+Check(TravelRules.IsTravelChoice("Travel to the Firmament.",false),"Firmament option");
+Check(!TravelRules.IsTravelChoice("Travel to Empyreum.",false),"Wrong destination");
+Check(TravelRules.IsTravelChoice("Enter the Diadem",true),"Diadem option");
+Check(TravelRules.IsTravelChoice("The Diadem",true),"Destination-only option");
+Check(TravelRules.IsTravelChoice("Participate in an exploratory mission",true),"Foray option");
+Check(!TravelRules.IsTravelChoice("Learn about the Diadem",true),"Information choice");
+Check(!TravelRules.IsTravelChoice("Leave the Diadem",true),"Exit choice");
+Check(!TravelRules.IsTravelChoice("Cancel",true),"Cancel choice");
+Check(TravelRules.IsTravelPrompt("Would you like to travel to the Firmament?",false),"Firmament confirmation");
+Check(TravelRules.IsTravelPrompt("Are you sure you wish to enter the Diadem?",true),"Diadem confirmation");
+Check(!TravelRules.IsTravelPrompt("Do you want to leave the Diadem?",true),"Reject exiting");
+Check(!TravelRules.IsTravelPrompt("Are you sure you wish to enter the Deep Dungeon?",true),"Wrong duty");
+Check(TravelRules.IsTicketPrompt("Use an aetheryte ticket?"),"Ticket prompt");
+Check(!TravelRules.IsTicketPrompt("Purchase an aetheryte ticket?"),"No unrelated confirmation");
+Check(TravelRules.IsDiademTitle("the Diadem"),"Exact duty title");
+Check(!TravelRules.IsDiademTitle("A different duty"),"Avoid accepting wrong duty");
+Console.WriteLine($"{checks} checks passed.");

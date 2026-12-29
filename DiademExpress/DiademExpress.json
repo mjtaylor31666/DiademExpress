@@ -1,0 +1,21 @@
+{
+  "Author": "mjtaylor31666",
+  "Name": "Diadem Express",
+  "InternalName": "DiademExpress",
+  "AssemblyVersion": "1.0.0.0",
+  "Description": "One-click travel to Foundation, the Firmament and Aurvael, with vnavmesh navigation and automatic Diadem entry assistance.",
+  "Punchline": "One click to enter the Diadem.",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "Tags": [
+    "diadem",
+    "gathering",
+    "travel",
+    "utility"
+  ],
+  "RepoUrl": "https://github.com/mjtaylor31666/DiademExpress",
+  "Changelog": "Initial release: one-click route, gathering gearset option, teleport cap, cancellation and duty confirmation."
+}
